@@ -1,0 +1,53 @@
+#include <util/delay.h>
+#define F_CPU 8000000UL
+
+#include "lib/STD_TYPES.h"
+#include "lib/BIT_MATH.h"
+
+#include "MCAL/DIO_interface.h"
+#include "MCAL/GPI_interface.h"
+#include "HAL/KEYPAD_interface.h"
+
+void UART_Init(void);
+void UART_Transmit(u8 data);
+
+int main(void) {
+    GPI_voidInit();
+
+    DIO_u8SetPinDirection(DIO_u8_PORTD, DIO_u8_PIN0, DIO_u8_OUTPUT);
+    DIO_u8SetPinDirection(DIO_u8_PORTD, DIO_u8_PIN1, DIO_u8_OUTPUT);
+    DIO_u8SetPinDirection(DIO_u8_PORTD, DIO_u8_PIN2, DIO_u8_OUTPUT);
+    DIO_u8SetPinDirection(DIO_u8_PORTD, DIO_u8_PIN4, DIO_u8_INPUT);
+    DIO_u8SetPinDirection(DIO_u8_PORTD, DIO_u8_PIN5, DIO_u8_INPUT);
+    DIO_u8SetPinDirection(DIO_u8_PORTD, DIO_u8_PIN6, DIO_u8_INPUT);
+    DIO_u8SetPinValue(DIO_u8_PORTD, DIO_u8_PIN4, DIO_u8_HIGH);
+    DIO_u8SetPinValue(DIO_u8_PORTD, DIO_u8_PIN5, DIO_u8_HIGH);
+    DIO_u8SetPinValue(DIO_u8_PORTD, DIO_u8_PIN6, DIO_u8_HIGH);
+
+    UART_Init();
+
+    u8 key;
+    u8 compare_values[9] = {50, 75, 100, 125, 150, 175, 200, 225, 250};
+
+    while (1) {
+        if (KEYPAD_u8GetPressedKey(&key) == STD_TYPES_OK && key != KEYPAD_NOT_PRESSED) {
+            if (key >= '1' && key <= '9') {
+                UART_Transmit(compare_values[key - '1']);
+            }
+            _delay_ms(200);
+        }
+    }
+
+    return 0;
+}
+
+void UART_Init(void) {
+    UBRRL = 51;
+    UCSRB = (1 << TXEN);
+    UCSRC = (1 << URSEL) | (1 << UCSZ1) | (1 << UCSZ0);
+}
+
+void UART_Transmit(u8 data) {
+    while (!(UCSRA & (1 << UDRE)));
+    UDR = data;
+}

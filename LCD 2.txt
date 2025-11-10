@@ -1,0 +1,54 @@
+#include <util/delay.h>
+#define F_CPU 8000000UL
+
+// LIB Layer
+#include "lib/STD_TYPES.h"
+#include "lib/BIT_MATH.h"
+
+// MCAL Layer
+#include "MCAL/DIO_interface.h"
+#include "MCAL/GPI_interface.h"
+
+// HAL Layer
+#include "HAL/LCD_interface.h"
+
+int main(void) {
+    // Initialize Global Interrupts
+    GPI_voidInit();
+
+    // Initialize LCD
+    LCD_voidInit();
+
+    // Define custom character patterns for 'A' (uppercase) and 'a' (lowercase)
+    u8 upper_A[8] = {
+        0x04, //   *   
+        0x0E, //  ***  
+        0x11, // *   * 
+        0x11, // *   * 
+        0x1F, // *****
+        0x11, // *   * 
+        0x11, // *   * 
+        0x00  //       
+    };
+
+    u8 lower_a[8] = {
+        0x00, //       
+        0x0E, //  ***  
+        0x01, //     * 
+        0x0F, // **** 
+        0x11, // *   * 
+        0x0F, // **** 
+        0x09, // *  *  
+        0x00  //       
+    };
+
+    // Store custom characters in CGRAM
+    LCD_voidDisplaySpecialCharecter(upper_A, 0, LCD_u8_LINE1, 0); // Uppercase 'A' at CGRAM address 0
+    LCD_voidDisplaySpecialCharecter(lower_a, 1, LCD_u8_LINE1, 2); // Lowercase 'a' at CGRAM address 1
+
+    while (1) {
+        // Keep the display on
+    }
+
+    return 0;
+}

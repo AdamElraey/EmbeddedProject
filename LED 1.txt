@@ -1,0 +1,36 @@
+#include <util/delay.h>
+#define F_CPU 8000000UL
+
+// LIB Layer
+#include "lib/STD_TYPES.h"
+#include "lib/BIT_MATH.h"
+
+// MCAL Layer
+#include "MCAL/DIO_interface.h"
+
+// GPI (Global Peripheral Interrupt)
+#include "MCAL/GPI_interface.h"
+
+int main(void) {
+    // Initialize Global Interrupts (not required for this task, but included for compatibility)
+    GPI_voidInit();
+
+    // Set PORTA (LEDs) as output
+    DIO_u8SetPortDirection(DIO_u8_PORTA, DIO_u8_OUTPUT);
+
+    // Set PORTB (DIP switches) as input with pull-up resistors
+    DIO_u8SetPortDirection(DIO_u8_PORTB, DIO_u8_INPUT);
+    DIO_u8SetPortValue(DIO_u8_PORTB, DIO_u8_HIGH); // Enable pull-up resistors
+
+    u8 switch_state;
+
+    while (1) {
+        // Read DIP switch states from PORTB
+        DIO_u8GetPortValue(DIO_u8_PORTB, &switch_state);
+
+        // Set LEDs on PORTA to match switch states (active low switches assumed)
+        DIO_u8SetPortValue(DIO_u8_PORTA, ~switch_state);
+    }
+
+    return 0;
+}

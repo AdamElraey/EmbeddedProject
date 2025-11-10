@@ -1,0 +1,33 @@
+#include <util/delay.h>
+#define F_CPU 8000000UL
+
+#include "lib/STD_TYPES.h"
+#include "lib/BIT_MATH.h"
+
+#include "MCAL/DIO_interface.h"
+#include "MCAL/TWI_interface.h"
+#include "MCAL/GPI_interface.h"
+#include "HAL/EEPROM_interface.h"
+
+int main(void) {
+    GPI_voidInit();
+
+    TWI_voidInitMaster(0);
+
+    u8 stored_value;
+    u8 default_value = 0x55;
+
+    stored_value = EEPROM_u8ReadDataByte(0x0100);
+    if (stored_value == 0xFF) {
+        EEPROM_voidSendDataByte(0x0100, default_value);
+        stored_value = default_value;
+    }
+
+    DIO_u8SetPortDirection(DIO_u8_PORTA, DIO_u8_OUTPUT);
+    DIO_u8SetPortValue(DIO_u8_PORTA, stored_value);
+
+    while (1) {
+    }
+
+    return 0;
+}

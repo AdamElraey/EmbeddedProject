@@ -1,0 +1,28 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    //question 1
+
+    printf("Please answer this question: 7 x 6 \n");
+    int answer;
+    while (1) {
+        scanf("%d", &answer);
+        if (answer == 42)
+            break;
+        printf("That's incorrect, please try again.\n");
+    }
+    printf("Thats the correct answer.\n");
+
+
+
+    //question 2
+    printf("Please enter a number for a multiplication table\n");
+    int num;
+    scanf("%d", &num);
+    for (int i = 1; i < num+1; i++) {
+        int total = i * num;
+        printf("%d x %d is %d\n",num,i,total);
+    }
+}

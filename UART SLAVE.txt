@@ -1,0 +1,41 @@
+#include <util/delay.h>
+#define F_CPU 8000000UL
+
+#include "lib/STD_TYPES.h"
+#include "lib/BIT_MATH.h"
+
+#include "MCAL/DIO_interface.h"
+#include "MCAL/TIMER_interface.h"
+#include "MCAL/GPI_interface.h"
+
+void UART_Init(void);
+u8 UART_Receive(void);
+
+int main(void) {
+    GPI_voidInit();
+
+    DIO_u8SetPinDirection(DIO_u8_PORTB, DIO_u8_PIN3, DIO_u8_OUTPUT);
+
+    UART_Init();
+    TIMER_voidTimer0Init();
+
+    u8 compare_value;
+
+    while (1) {
+        compare_value = UART_Receive();
+        TIMER_voidTimer0SetCompareValue(compare_value);
+    }
+
+    return 0;
+}
+
+void UART_Init(void) {
+    UBRRL = 51;
+    UCSRB = (1 << RXEN);
+    UCSRC = (1 << URSEL) | (1 << UCSZ1) | (1 << UCSZ0);
+}
+
+u8 UART_Receive(void) {
+    while (!(UCSRA & (1 << RXC)));
+    return UDR;
+}

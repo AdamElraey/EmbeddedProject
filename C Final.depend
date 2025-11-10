@@ -1,0 +1,9 @@
+# depslib dependency file v1.0
+1753215107 source:c:\users\adame\onedrive\desktop\adam y1\introduction to programming\bonus assignment\c final\main.c
+	<stdio.h>
+	<stdlib.h>
+	<string.h>
+	"STD_TYPES.h"
+
+1753213558 c:\users\adame\onedrive\desktop\adam y1\introduction to programming\bonus assignment\c final\std_types.h
+

@@ -1,0 +1,32 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int factorial(int num) {
+    int total = 1;
+    for (int i=1 ; i < num +1 ; i++) {
+        total = total * i;
+    }
+    return total;
+}
+
+//question 1
+void nPr(int n, int r){
+    int diff = n - r;
+    float result = (float)factorial(n)/(float)factorial(diff);
+    printf("%f\n", result);
+}
+
+//question 2
+void nCr(int a, int b){
+    int diff = a - b;
+    float result = (float)factorial(a)/((float)factorial(b)*(float)factorial(diff));
+    printf("%f\n", result);
+}
+
+
+
+int main()
+{
+    nPr(4,2);
+    nCr(4,2);
+}

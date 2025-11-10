@@ -1,0 +1,42 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+//question 1
+void arraysort(int arr[], int size) {
+    int temp;
+    for (int i = 0; i < size - 1; i++) {
+        for (int j = 0; j < size - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+    printf("Minimum is %d\n",arr[0]);
+    printf("Maximum is %d\n",arr[size-1]);
+}
+
+//question2
+void sumOddEven(int arr[], int size) {
+    int oddSum = 0, evenSum = 0;
+
+    for (int i = 0; i < size; i++) {
+        if (arr[i] % 2 == 0) {
+            evenSum += arr[i];
+        } else {
+            oddSum += arr[i];
+        }
+    }
+
+    printf("Sum of even numbers: %d\n", evenSum);
+    printf("Sum of odd numbers: %d\n", oddSum);
+}
+
+int main()
+{
+    int array[] = {1,2,3,4,5,6,7,8,9};
+
+    arraysort(array,9);
+    sumOddEven(array,9);
+}

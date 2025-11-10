@@ -1,0 +1,54 @@
+#include <util/delay.h>
+#define F_CPU 8000000UL
+
+// LIB Layer
+#include "lib/STD_TYPES.h"
+#include "lib/BIT_MATH.h"
+
+// MCAL Layer
+#include "MCAL/DIO_interface.h"
+#include "MCAL/GPI_interface.h"
+
+// HAL Layer
+#include "HAL/LCD_interface.h"
+
+int main(void) {
+    // Initialize Global Interrupts
+    GPI_voidInit();
+
+    // Initialize LCD
+    LCD_voidInit();
+
+    // Name to display
+    u8 name[] = "adam";
+    u8 name_length = 4;
+    u8 position = 0;
+    s8 direction = 1; // 1 for down, -1 for up
+
+    while (1) {
+        // Clear LCD
+        LCD_voidSendCmnd(LCD_u8_CLEAR);
+
+        // Display name at current position
+        LCD_u8SetPosition(LCD_u8_LINE1, position);
+        LCD_voidSendString(name);
+
+        // Update position for sinusoidal effect (move between columns 0 to 12)
+        position += direction;
+        if (position >= 12) { // 12 ensures name fits within 16x2 LCD
+            direction = -1;   // Move up
+        } else if (position <= 0) {
+            direction = 1;    // Move down
+        }
+
+        // Move to second line if position > 0
+        if (position > 0) {
+            LCD_u8SetPosition(LCD_u8_LINE2, position);
+            LCD_voidSendString(name);
+        }
+
+        _delay_ms(500); // Delay for visible sinusoidal effect
+    }
+
+    return 0;
+}

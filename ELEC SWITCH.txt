@@ -1,0 +1,38 @@
+#include <util/delay.h>
+#define F_CPU 8000000UL
+
+#include "lib/STD_TYPES.h"
+#include "lib/BIT_MATH.h"
+
+#include "MCAL/DIO_interface.h"
+#include "MCAL/GPI_interface.h"
+
+int main(void) {
+    GPI_voidInit();
+
+    DIO_u8SetPinDirection(DIO_u8_PORTA, DIO_u8_PIN0, DIO_u8_OUTPUT);
+    DIO_u8SetPinDirection(DIO_u8_PORTA, DIO_u8_PIN1, DIO_u8_OUTPUT);
+
+    DIO_u8SetPinValue(DIO_u8_PORTA, DIO_u8_PIN0, DIO_u8_LOW);
+    DIO_u8SetPinValue(DIO_u8_PORTA, DIO_u8_PIN1, DIO_u8_LOW);
+
+    while (1) {
+        DIO_u8SetPinValue(DIO_u8_PORTA, DIO_u8_PIN0, DIO_u8_HIGH);
+        DIO_u8SetPinValue(DIO_u8_PORTA, DIO_u8_PIN1, DIO_u8_LOW);
+        _delay_ms(2000);
+
+        DIO_u8SetPinValue(DIO_u8_PORTA, DIO_u8_PIN0, DIO_u8_LOW);
+        DIO_u8SetPinValue(DIO_u8_PORTA, DIO_u8_PIN1, DIO_u8_LOW);
+        _delay_ms(1000);
+
+        DIO_u8SetPinValue(DIO_u8_PORTA, DIO_u8_PIN0, DIO_u8_LOW);
+        DIO_u8SetPinValue(DIO_u8_PORTA, DIO_u8_PIN1, DIO_u8_HIGH);
+        _delay_ms(2000);
+
+        DIO_u8SetPinValue(DIO_u8_PORTA, DIO_u8_PIN0, DIO_u8_LOW);
+        DIO_u8SetPinValue(DIO_u8_PORTA, DIO_u8_PIN1, DIO_u8_LOW);
+        _delay_ms(1000);
+    }
+
+    return 0;
+}

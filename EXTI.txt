@@ -1,0 +1,37 @@
+#include <util/delay.h>
+#define F_CPU 8000000UL
+
+#include "lib/STD_TYPES.h"
+#include "lib/BIT_MATH.h"
+
+#include "MCAL/DIO_interface.h"
+#include "MCAL/EXTI_interface.h"
+#include "MCAL/GPI_interface.h"
+
+void ToggleMotor(void);
+
+u8 motor_state = DIO_u8_LOW;
+
+int main(void) {
+    GPI_voidInit();
+
+    DIO_u8SetPinDirection(DIO_u8_PORTA, DIO_u8_PIN0, DIO_u8_OUTPUT);
+    DIO_u8SetPinValue(DIO_u8_PORTA, DIO_u8_PIN0, DIO_u8_LOW);
+
+    DIO_u8SetPinDirection(DIO_u8_PORTB, DIO_u8_PIN2, DIO_u8_INPUT);
+    DIO_u8SetPinValue(DIO_u8_PORTB, DIO_u8_PIN2, DIO_u8_HIGH);
+
+    EXTI_voidSetCallBack(EXTI_u8_EXTI0, ToggleMotor);
+    EXTI_voidEXTIEnable(EXTI_u8_EXTI0, EXTI_u8_FALLING_EDGE);
+
+    while (1) {
+    }
+
+    return 0;
+}
+
+void ToggleMotor(void) {
+    motor_state = (motor_state == DIO_u8_LOW) ? DIO_u8_HIGH : DIO_u8_LOW;
+    DIO_u8SetPinValue(DIO_u8_PORTA, DIO_u8_PIN0, motor_state);
+    _delay_ms(50);
+}
